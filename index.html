@@ -654,7 +654,7 @@ h1.fade2{animation:none;opacity:1;}
 <div class="header-row2">
   <nav class="header-nav">
     <a href="#how-it-works" onclick="showPage('home');return false;">How It Works</a>
-    <a href="#sell-fast-section" onclick="document.getElementById('sell-fast-section').scrollIntoView({behavior:'smooth'});return false;">Sell Fast</a>
+    <a href="#sell-fast-section" onclick="goSection('sell-fast-section');return false;">Sell Fast</a>
     <a href="#cash-buyers" onclick="showPage('cash-buyers');return false;">Cash Buyers</a>
     <a href="/blog/">Blog</a>
     <a href="#contact" onclick="document.getElementById('main-content').style.display='block';document.querySelectorAll('.seo-page').forEach(p=>p.style.display='none');setTimeout(()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'})},50);return false;">Contact</a>
@@ -1210,7 +1210,7 @@ h1.fade2{animation:none;opacity:1;}
       <div class="foot-col">
         <h4>Services</h4>
         <ul>
-          <li><a href="#sell-fast-section" onclick="document.getElementById('sell-fast-section').scrollIntoView({behavior:'smooth'});return false;">Sell My House Fast</a></li>
+          <li><a href="#sell-fast-section" onclick="goSection('sell-fast-section');return false;">Sell My House Fast</a></li>
           <li><a href="#cash-buyers" onclick="showPage('cash-buyers');return false;">Cash Home Buyers</a></li>
           <li><a href="#as-is" onclick="showPage('as-is');return false;">Sell As-Is</a></li>
           <li><a href="#inherited" onclick="showPage('inherited');return false;">Inherited Property</a></li>
@@ -1741,6 +1741,19 @@ function showPage(page) {
   }
   const el = document.getElementById('page-' + page);
   if (el) { el.style.display = 'block'; window.scrollTo({top:0,behavior:'smooth'}); }
+}
+
+// Scroll to a section of the home page, even when another page (e.g. Cash Buyers) is open
+function goSection(id) {
+  document.getElementById('main-content').style.display = 'block';
+  document.querySelectorAll('.seo-page').forEach(p => p.style.display = 'none');
+  setTimeout(function(){
+    var el = document.getElementById(id);
+    el.scrollIntoView({behavior:'smooth'});
+    // the page can shift while it scrolls (images, shrinking header): settle on the section at the end
+    var fix = function(){ window.removeEventListener('scrollend', fix); el.scrollIntoView({behavior:'smooth'}); };
+    if ('onscrollend' in window) window.addEventListener('scrollend', fix);
+  }, 50);
 }
 
 // Keep section titles clear of the fixed header: measure its real height (full size, at the top of the page)
