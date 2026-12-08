@@ -224,15 +224,6 @@ h1,h2,h3,h4{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:1
 .btn-main:hover{background:var(--blue-dark);transform:translateY(-1px);}
 .btn-main:active{transform:translateY(0);}
 .form-note{font-size:0.72rem;color:var(--text-light);text-align:center;margin-top:10px;line-height:1.5;}
-.sms-consent-group{margin:0 0 14px;}
-.sms-consent-group .sms-consent-legal{font-size:0.75rem;line-height:1.45;color:#666;margin:0;padding-left:23px;}
-.cta-form-wrap .sms-consent-group .sms-consent-legal{color:#fff;text-align:left;}
-.sms-consent-check{display:flex;align-items:flex-start;gap:8px;margin:0 0 6px;cursor:pointer;font-size:0.75rem;line-height:1.45;color:#666;}
-.sms-consent-check input[type="checkbox"]{flex:0 0 auto;width:15px;height:15px;margin:2px 0 0;cursor:pointer;accent-color:var(--blue);}
-.sms-consent-check span{flex:1;}
-.sms-consent-check strong{font-weight:700;}
-.cta-form-wrap .sms-consent-check{color:#fff;text-align:left;}
-.cta-form-wrap .sms-consent-check input[type="checkbox"]{accent-color:#fff;}
 .sms-disclosure{margin-top:14px;padding:12px 14px;background:rgba(0,0,0,0.03);border:1px solid rgba(0,0,0,0.07);border-radius:8px;font-size:0.75rem;color:#666;line-height:1.45;}
 .sms-disclosure strong{color:#666;font-weight:400;}
 .sms-disclosure ul{list-style:none;margin:4px 0 8px;padding:0;}
@@ -1840,29 +1831,10 @@ async function submitForm(btn) {
     setTimeout(() => { btn.innerHTML = original; btn.style.background = ''; btn.disabled = false; }, 4000);
   }
 }
-// Inject SMS consent checkboxes next to the phone field on every form
-document.addEventListener('DOMContentLoaded', function() {
-  var SERVICE = 'I agree to receive text messages from Bison Creek Ventures LLC (Dubuque Home Buyer) about my property inquiry. Msg frequency may vary. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.';
-  var MARKETING = 'I agree to receive promotional text messages from Bison Creek Ventures LLC (Dubuque Home Buyer), including special offers and cash offer updates. Msg frequency may vary. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.';
-  var LEGAL = 'Consent is not a condition of selling your property.';
-  document.querySelectorAll('.form-card,.inline-form,.cta-form-wrap,.js-lead-form').forEach(function(form) {
-    var tel = form.querySelector('input[type="tel"]');
-    if (!tel || form.querySelector('.sms-consent-group')) return;
-    var anchor = tel.closest('.form-group') || tel;
-    if (anchor.parentElement && anchor.parentElement.classList.contains('form-row')) anchor = anchor.parentElement;
-    var group = document.createElement('div');
-    group.className = 'sms-consent-group';
-    group.innerHTML =
-      '<label class="sms-consent-check sms-consent-service"><input type="checkbox"><span>' + SERVICE + '</span></label>' +
-      '<label class="sms-consent-check sms-consent-marketing"><input type="checkbox"><span>' + MARKETING + '</span></label>' +
-      '<p class="sms-consent-legal">' + LEGAL + '</p>';
-    anchor.parentNode.insertBefore(group, anchor.nextSibling);
-  });
-});
 // Inject SMS disclosure under every form
 document.addEventListener('DOMContentLoaded', function() {
   var disc = document.createElement('template');
-  disc.innerHTML = '<div class="sms-disclosure">Text messages are only sent if you check one of the boxes above. Reply <strong>STOP</strong> to opt out, <strong>HELP</strong> for help, or email <a href="mailto:dubuquehomebuyer@gmail.com" style="color:inherit;text-decoration:underline;">dubuquehomebuyer@gmail.com</a>.</div>';
+  disc.innerHTML = '<div class="sms-disclosure">By submitting, you agree that Dubuque Home Buyer may contact you by phone or email about your property. Questions? Email <a href="mailto:dubuquehomebuyer@gmail.com" style="color:inherit;text-decoration:underline;">dubuquehomebuyer@gmail.com</a>.</div>';
   document.querySelectorAll('.form-card,.inline-form,.cta-form-wrap,.js-lead-form').forEach(function(form) {
     form.appendChild(disc.content.cloneNode(true));
   });
