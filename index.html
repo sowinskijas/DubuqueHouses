@@ -423,7 +423,7 @@ section{padding:80px 40px;}
 .inline-form p{color:var(--text-mid);font-size:0.875rem;margin-bottom:22px;}
 
 /* ── FOOTER ── */
-footer{background:#111111;color:rgba(255,255,255,0.45);padding:56px 40px 28px;}
+footer{background:#111111;color:rgba(255,255,255,0.45);padding:56px 40px 76px;}
 .foot-inner{max-width:1200px;margin:0 auto;}
 .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
 .foot-logo{height:40px;width:auto;margin-bottom:16px;filter:brightness(0) invert(1);opacity:0.85;}
@@ -466,7 +466,7 @@ footer{background:#111111;color:rgba(255,255,255,0.45);padding:56px 40px 28px;}
   .page-hero{padding:calc(var(--header-h,121px) - 30px) 20px 48px;}
   .page-body{padding:40px 20px;}
   .mobile-call-btn{display:flex;}
-  body{padding-bottom:70px;}
+  footer{padding-bottom:98px;}
   .cta-section{padding:48px 20px;}
   .inline-form{padding:36px 28px;margin:36px 0;}
   .cta-form-wrap{padding:32px 24px;}
@@ -653,11 +653,11 @@ h1.fade2{animation:none;opacity:1;}
 </div>
 <div class="header-row2">
   <nav class="header-nav">
-    <a href="#how-it-works" onclick="showPage('home');return false;">How It Works</a>
-    <a href="#sell-fast-section" onclick="document.getElementById('sell-fast-section').scrollIntoView({behavior:'smooth'});return false;">Sell Fast</a>
+    <a href="#how-it-works" onclick="goSection('how-it-works');return false;">How It Works</a>
+    <a href="#sell-fast-section" onclick="goSection('sell-fast-section');return false;">Sell Fast</a>
     <a href="#cash-buyers" onclick="showPage('cash-buyers');return false;">Cash Buyers</a>
     <a href="/blog/">Blog</a>
-    <a href="#contact" onclick="document.getElementById('main-content').style.display='block';document.querySelectorAll('.seo-page').forEach(p=>p.style.display='none');setTimeout(()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'})},50);return false;">Contact</a>
+    <a href="#contact" onclick="goSection('contact');return false;">Contact</a>
   </nav>
 </div>
 </header>
@@ -870,7 +870,7 @@ h1.fade2{animation:none;opacity:1;}
     <h2 style="font-size:2rem;margin-bottom:12px;">Ready to Get Your Cash Offer?</h2>
     <p style="color:var(--text-mid);margin-bottom:28px;font-size:1rem;">Serving Dubuque, Asbury, Peosta, Key West, East Dubuque &amp; surrounding Dubuque County.</p>
     <a href="tel:+15632278157" style="display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:white;padding:16px 40px;border-radius:7px;font-size:1.05rem;font-weight:700;text-decoration:none;margin-right:16px;transition:background 0.2s;" onmouseover="this.style.background='#0f4d8a'" onmouseout="this.style.background='#1a6bbd'">📞 Call (563) 227-8157</a>
-    <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;" style="display:inline-flex;align-items:center;gap:10px;background:white;color:var(--blue);padding:16px 40px;border-radius:7px;font-size:1.05rem;font-weight:700;text-decoration:none;border:2px solid var(--blue);transition:all 0.2s;" onmouseover="this.style.background='var(--blue-pale)'" onmouseout="this.style.background='white'">Get Your Cash Offer Today →</a>
+    <a href="#contact" onclick="goSection('contact');return false;" style="display:inline-flex;align-items:center;gap:10px;background:white;color:var(--blue);padding:16px 40px;border-radius:7px;font-size:1.05rem;font-weight:700;text-decoration:none;border:2px solid var(--blue);transition:all 0.2s;" onmouseover="this.style.background='var(--blue-pale)'" onmouseout="this.style.background='white'">Get Your Cash Offer Today →</a>
   </div>
 </section>
 
@@ -1201,52 +1201,7 @@ h1.fade2{animation:none;opacity:1;}
 </section>
 
 <!-- FOOTER -->
-<footer>
-  <div class="foot-inner">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <p>We buy houses in Dubuque, Iowa and surrounding communities. Local investors, fast closings, fair cash offers.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#sell-fast-section" onclick="document.getElementById('sell-fast-section').scrollIntoView({behavior:'smooth'});return false;">Sell My House Fast</a></li>
-          <li><a href="#cash-buyers" onclick="showPage('cash-buyers');return false;">Cash Home Buyers</a></li>
-          <li><a href="#as-is" onclick="showPage('as-is');return false;">Sell As-Is</a></li>
-          <li><a href="#inherited" onclick="showPage('inherited');return false;">Inherited Property</a></li>
-          <li><a href="#foreclosure" onclick="showPage('foreclosure');return false;">Foreclosure</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>Locations</h4>
-        <ul>
-          <li><a href="#asbury" onclick="showPage('asbury');return false;">Asbury, IA</a></li>
-          <li><a href="#peosta" onclick="showPage('peosta');return false;">Peosta, IA</a></li>
-          <li><a href="#east-dubuque" onclick="showPage('east-dubuque');return false;">East Dubuque, IL</a></li>
-          <li><a href="/" onclick="showPage('home');return false;">Dubuque, IA</a></li>
-          <li><a href="/" onclick="showPage('home');return false;">Key West, IA</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>Company</h4>
-        <ul>
-          
-          <li><a href="#contact" onclick="document.getElementById('main-content').style.display='block';document.querySelectorAll('.seo-page').forEach(p=>p.style.display='none');setTimeout(()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'})},50);return false;">Contact</a></li>
-          <li><a href="#how-it-works" onclick="showPage('home');return false;">How It Works</a></li>
-          <li><a href="privacy.html">Privacy &amp; Terms</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <p style="margin-bottom:8px;">Dubuque Home Buyer<br>Serving Dubuque County, Iowa</p>
-      <p>&copy; 2026 Dubuque Home Buyer. All rights reserved. Serving Dubuque County, Iowa.</p>
-      <p>Dubuque &middot; Asbury &middot; Peosta &middot; East Dubuque &middot; Key West &middot; Galena</p>
-      <p style="margin-top:10px;font-size:0.72rem;color:#888;line-height:1.5;">*CASH does not mean there is no financing in the transaction or that closing is guaranteed.</p>
-      <p style="margin-top:14px;font-size:0.68rem;color:#aaa;line-height:1.6;max-width:900px;margin-left:auto;margin-right:auto;">This website is for informational purposes only and does not constitute legal, financial, or real estate advice. We are a real estate investment company and are not acting as your real estate agent, attorney, or financial advisor. All offers are subject to property evaluation, market conditions, and seller agreement. Any potential benefits discussed, including avoiding foreclosure, saving time, or reducing costs, are not guaranteed and will vary based on individual circumstances. Selling your property may not stop foreclosure or fully protect your credit. You are encouraged to consult with a licensed attorney, financial advisor, or real estate professional before making any decisions regarding your property. By submitting your information, you agree that we may contact you by phone or email about your property inquiry. Text messages are only sent if you checked one of the SMS consent boxes on our forms. Message and data rates may apply. Consent is not a condition of purchase. You can opt out at any time by replying STOP.</p>
-      <p style="margin-top:12px;font-size:0.72rem;color:#aaa;line-height:1.5;max-width:900px;margin-left:auto;margin-right:auto;">*Dubuque Home Buyer is a real estate investment company. We purchase properties subject to our internal criteria and do not guarantee an offer on every property.</p>
-    </div>
-  </div>
-</footer>
+
 
 </div><!-- /main-content -->
 
@@ -1689,6 +1644,53 @@ h1.fade2{animation:none;opacity:1;}
 </div>
 
 
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <p>We buy houses in Dubuque, Iowa and surrounding communities. Local investors, fast closings, fair cash offers.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#sell-fast-section" onclick="goSection('sell-fast-section');return false;">Sell My House Fast</a></li>
+          <li><a href="#cash-buyers" onclick="showPage('cash-buyers');return false;">Cash Home Buyers</a></li>
+          <li><a href="#as-is" onclick="showPage('as-is');return false;">Sell As-Is</a></li>
+          <li><a href="#inherited" onclick="showPage('inherited');return false;">Inherited Property</a></li>
+          <li><a href="#foreclosure" onclick="showPage('foreclosure');return false;">Foreclosure</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Locations</h4>
+        <ul>
+          <li><a href="#asbury" onclick="showPage('asbury');return false;">Asbury, IA</a></li>
+          <li><a href="#peosta" onclick="showPage('peosta');return false;">Peosta, IA</a></li>
+          <li><a href="#east-dubuque" onclick="showPage('east-dubuque');return false;">East Dubuque, IL</a></li>
+          <li><a href="/" onclick="showPage('home');return false;">Dubuque, IA</a></li>
+          <li><a href="/" onclick="showPage('home');return false;">Key West, IA</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          
+          <li><a href="#contact" onclick="goSection('contact');return false;">Contact</a></li>
+          <li><a href="#how-it-works" onclick="goSection('how-it-works');return false;">How It Works</a></li>
+          <li><a href="privacy.html">Privacy &amp; Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p style="margin-bottom:8px;">Dubuque Home Buyer<br>Serving Dubuque County, Iowa</p>
+      <p>&copy; 2026 Dubuque Home Buyer. All rights reserved. Serving Dubuque County, Iowa.</p>
+      <p>Dubuque &middot; Asbury &middot; Peosta &middot; East Dubuque &middot; Key West &middot; Galena</p>
+      <p style="margin-top:10px;font-size:0.72rem;color:#888;line-height:1.5;">*CASH does not mean there is no financing in the transaction or that closing is guaranteed.</p>
+      <p style="margin-top:14px;font-size:0.68rem;color:#aaa;line-height:1.6;max-width:900px;margin-left:auto;margin-right:auto;">This website is for informational purposes only and does not constitute legal, financial, or real estate advice. We are a real estate investment company and are not acting as your real estate agent, attorney, or financial advisor. All offers are subject to property evaluation, market conditions, and seller agreement. Any potential benefits discussed, including avoiding foreclosure, saving time, or reducing costs, are not guaranteed and will vary based on individual circumstances. Selling your property may not stop foreclosure or fully protect your credit. You are encouraged to consult with a licensed attorney, financial advisor, or real estate professional before making any decisions regarding your property. By submitting your information, you agree that we may contact you by phone or email about your property inquiry. Message and data rates may apply. Consent is not a condition of purchase. You can opt out at any time by replying STOP.</p>
+      <p style="margin-top:12px;font-size:0.72rem;color:#aaa;line-height:1.5;max-width:900px;margin-left:auto;margin-right:auto;">*Dubuque Home Buyer is a real estate investment company. We purchase properties subject to our internal criteria and do not guarantee an offer on every property.</p>
+    </div>
+  </div>
+</footer>
+
 <!-- SCROLL EMAIL BAR -->
 <div id="scroll-email-bar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:999;background:#1a6bbd;color:white;text-align:center;padding:3px 16px;font-family:Outfit,sans-serif;font-size:1rem;font-weight:600;box-shadow:0 -2px 10px rgba(0,0,0,0.12);">
   <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
@@ -1731,17 +1733,68 @@ document.addEventListener('DOMContentLoaded', function() {
   }, {passive: true});
 });
 
-function showPage(page) {
-  document.getElementById('main-content').style.display = 'none';
-  document.querySelectorAll('.seo-page').forEach(p => p.style.display = 'none');
-  if (page === 'home') {
-    document.getElementById('main-content').style.display = 'block';
-    window.scrollTo({top:0,behavior:'smooth'});
-    return;
-  }
-  const el = document.getElementById('page-' + page);
-  if (el) { el.style.display = 'block'; window.scrollTo({top:0,behavior:'smooth'}); }
+// ── Navigation ──
+// The site is one page: the home page (#main-content) and service pages (.seo-page) shown one at a time.
+// Each move gets its own address (#as-is, #how-it-works…) so the back button, reload and shared links work.
+var navFromHistory = false;
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+function navPush(hash) {
+  if (navFromHistory) return;
+  var url = hash ? '#' + hash : location.pathname + location.search;
+  if (location.hash === (hash ? '#' + hash : '')) return;
+  try {
+    history.replaceState({ y: window.scrollY }, '');
+    history.pushState({ y: 0 }, '', url);
+  } catch (e) {}
 }
+function showView(page) {
+  var home = page === 'home';
+  document.getElementById('main-content').style.display = home ? 'block' : 'none';
+  document.querySelectorAll('.seo-page').forEach(function (p) { p.style.display = (p.id === 'page-' + page) ? 'block' : 'none'; });
+}
+function showPage(page) {
+  if (page !== 'home' && !document.getElementById('page-' + page)) page = 'home';
+  navPush(page === 'home' ? '' : page);   // before the switch, so the current reading position is saved
+  showView(page);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+// Scroll to a section of the home page, even when another page (e.g. Cash Buyers) is open
+function scrollToSection(el) {
+  el.scrollIntoView({ behavior: 'smooth' });
+  // the page shifts while it scrolls (the header shrinks): settle on the section at the end
+  var done = false;
+  var fix = function () { if (done) return; done = true; window.removeEventListener('scrollend', fix); el.scrollIntoView({ behavior: 'smooth' }); };
+  if ('onscrollend' in window) window.addEventListener('scrollend', fix);
+  else setTimeout(fix, 900);
+}
+function goSection(id) {
+  var el = document.getElementById(id);
+  if (!el) return showPage('home');
+  navPush(id);
+  showView('home');
+  setTimeout(function () { scrollToSection(el); }, 50);
+}
+// Open what the address asks for: a service page (#as-is) or a section of the home page (#how-it-works)
+function sectionFor(h) {
+  var el = h && document.getElementById(h);
+  return el && document.getElementById('main-content').contains(el) ? el : null;
+}
+function route(y) {
+  var h = decodeURIComponent(location.hash.slice(1));
+  var page = h && h !== 'contact' && /^[a-z0-9-]+$/.test(h) && document.getElementById('page-' + h) ? h : null;
+  var sec = page ? null : sectionFor(h);
+  navFromHistory = true;
+  if (page) showView(page); else showView('home');
+  navFromHistory = false;
+  if (typeof y === 'number') {
+    window.scrollTo({ top: y, behavior: 'instant' });
+    // the header shrinks a moment after scrolling down, which moves the page: put the reader back where they were
+    setTimeout(function () { window.scrollTo({ top: y, behavior: 'instant' }); }, 400);
+  }
+  else if (sec) scrollToSection(sec);
+  else window.scrollTo({ top: 0, behavior: 'instant' });
+}
+window.addEventListener('popstate', function (e) { route(e.state && typeof e.state.y === 'number' ? e.state.y : undefined); });
 
 // Keep section titles clear of the fixed header: measure its real height (full size, at the top of the page)
 function setHeaderHeight() {
@@ -1752,12 +1805,14 @@ document.addEventListener('DOMContentLoaded', setHeaderHeight);
 window.addEventListener('load', setHeaderHeight);
 window.addEventListener('resize', setHeaderHeight);
 
-// Open the contact page when the address ends with #contact (e.g. redirect from contact.html)
-document.addEventListener('DOMContentLoaded', function() {
-  if (location.hash === '#contact') { showPage('contact'); return; }
-  // open a section directly from its link, e.g. /#cash-buyers
+// Open the page or section in the address on arrival (e.g. /#cash-buyers from a blog post, /#contact from contact.html)
+document.addEventListener('DOMContentLoaded', function () {
   var h = location.hash.slice(1);
-  if (h && /^[a-z-]+$/.test(h) && document.getElementById('page-' + h)) showPage(h);
+  if (!h) return;
+  if (sectionFor(h) && !(h !== 'contact' && document.getElementById('page-' + h))) {
+    showView('home');
+    window.addEventListener('load', function () { setTimeout(function () { scrollToSection(sectionFor(h)); }, 50); });
+  } else route();
 });
 
 function toggleFaq(btn) {
